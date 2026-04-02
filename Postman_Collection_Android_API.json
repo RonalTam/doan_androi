@@ -1,0 +1,788 @@
+{
+	"info": {
+		"_postman_id": "e-commerce-android-api",
+		"name": "E-Commerce Android API Collection",
+		"description": "API Collection đầy đủ cho ứng dụng Android E-Commerce. Bao gồm các endpoint cho Authentication, Products, Categories, Orders, Users, và Cart.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@gmail.com\",\n  \"password\": \"123456\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "login"]
+						},
+						"description": "Đăng nhập vào hệ thống. Trả về thông tin user và session."
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/logout",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "logout"]
+						},
+						"description": "Đăng xuất khỏi hệ thống."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Current User (Me)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/me",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "me"]
+						},
+						"description": "Lấy thông tin user đang đăng nhập."
+					},
+					"response": []
+				},
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"newuser@gmail.com\",\n  \"password\": \"123456\",\n  \"fullName\": \"Nguyễn Văn A\",\n  \"phone\": \"0123456789\",\n  \"address\": \"123 Đường ABC, Quận 1, TP.HCM\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/register",
+							"host": ["{{base_url}}"],
+							"path": ["register"]
+						},
+						"description": "Đăng ký tài khoản mới (sử dụng form endpoint)"
+					},
+					"response": []
+				}
+			],
+			"description": "Các API liên quan đến xác thực người dùng"
+		},
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "Get All Products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products"]
+						},
+						"description": "Lấy danh sách tất cả sản phẩm"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Product By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products", "1"]
+						},
+						"description": "Lấy chi tiết sản phẩm theo ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Product",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"iPhone 15 Pro Max\",\n  \"description\": \"Điện thoại iPhone 15 Pro Max mới nhất\",\n  \"price\": 29990000,\n  \"quantity\": 50,\n  \"thumbnail\": \"https://example.com/iphone15.jpg\",\n  \"featured\": true,\n  \"view\": 0,\n  \"category\": {\n    \"id\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/products",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products"]
+						},
+						"description": "Tạo sản phẩm mới (cần quyền Admin)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Product",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"iPhone 15 Pro Max - Updated\",\n  \"description\": \"Điện thoại iPhone 15 Pro Max - Phiên bản cập nhật\",\n  \"price\": 27990000,\n  \"quantity\": 45,\n  \"thumbnail\": \"https://example.com/iphone15-updated.jpg\",\n  \"featured\": true,\n  \"view\": 100,\n  \"category\": {\n    \"id\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/products/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products", "1"]
+						},
+						"description": "Cập nhật thông tin sản phẩm (cần quyền Admin)"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Product",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products", "1"]
+						},
+						"description": "Xóa sản phẩm (cần quyền Admin)"
+					},
+					"response": []
+				},
+				{
+					"name": "Search Products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/products?keyword=iphone",
+							"host": ["{{base_url}}"],
+							"path": ["products"],
+							"query": [
+								{
+									"key": "keyword",
+									"value": "iphone"
+								}
+							]
+						},
+						"description": "Tìm kiếm sản phẩm theo từ khóa"
+					},
+					"response": []
+				},
+				{
+					"name": "Filter Products By Category",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/products?categoryId=1",
+							"host": ["{{base_url}}"],
+							"path": ["products"],
+							"query": [
+								{
+									"key": "categoryId",
+									"value": "1"
+								}
+							]
+						},
+						"description": "Lọc sản phẩm theo danh mục"
+					},
+					"response": []
+				}
+			],
+			"description": "Các API quản lý sản phẩm"
+		},
+		{
+			"name": "Categories",
+			"item": [
+				{
+					"name": "Get All Categories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/categories",
+							"host": ["{{base_url}}"],
+							"path": ["api", "categories"]
+						},
+						"description": "Lấy danh sách tất cả danh mục"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Category By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/categories/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "categories", "1"]
+						},
+						"description": "Lấy chi tiết danh mục theo ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Điện thoại\",\n  \"description\": \"Các loại điện thoại thông minh\",\n  \"thumbnail\": \"https://example.com/phone-category.jpg\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/categories",
+							"host": ["{{base_url}}"],
+							"path": ["api", "categories"]
+						},
+						"description": "Tạo danh mục mới (cần quyền Admin)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Category",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Smartphone\",\n  \"description\": \"Điện thoại thông minh cao cấp\",\n  \"thumbnail\": \"https://example.com/smartphone.jpg\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/categories/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "categories", "1"]
+						},
+						"description": "Cập nhật danh mục (cần quyền Admin)"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Category",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/categories/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "categories", "1"]
+						},
+						"description": "Xóa danh mục (cần quyền Admin)"
+					},
+					"response": []
+				}
+			],
+			"description": "Các API quản lý danh mục sản phẩm"
+		},
+		{
+			"name": "Orders",
+			"item": [
+				{
+					"name": "Get All Orders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/orders",
+							"host": ["{{base_url}}"],
+							"path": ["api", "orders"]
+						},
+						"description": "Lấy danh sách tất cả đơn hàng (Admin) hoặc đơn hàng của user hiện tại"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Order By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/orders/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "orders", "1"]
+						},
+						"description": "Lấy chi tiết đơn hàng theo ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"ORD-2026-0001\",\n  \"status\": \"PENDING\",\n  \"totalAmount\": 29990000,\n  \"customerName\": \"Nguyễn Văn A\",\n  \"customerPhone\": \"0123456789\",\n  \"customerAddress\": \"123 Đường ABC, Quận 1, TP.HCM\",\n  \"shippingAddress\": \"123 Đường ABC, Quận 1, TP.HCM\",\n  \"note\": \"Giao hàng giờ hành chính\",\n  \"paymentMethod\": \"COD\",\n  \"user\": {\n    \"id\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders",
+							"host": ["{{base_url}}"],
+							"path": ["api", "orders"]
+						},
+						"description": "Tạo đơn hàng mới"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Order",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"ORD-2026-0001\",\n  \"status\": \"PROCESSING\",\n  \"totalAmount\": 29990000,\n  \"customerName\": \"Nguyễn Văn A\",\n  \"customerPhone\": \"0123456789\",\n  \"customerAddress\": \"123 Đường ABC, Quận 1, TP.HCM\",\n  \"shippingAddress\": \"123 Đường ABC, Quận 1, TP.HCM\",\n  \"note\": \"Đơn hàng đang được xử lý\",\n  \"paymentMethod\": \"COD\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "orders", "1"]
+						},
+						"description": "Cập nhật đơn hàng (Admin)"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Order",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/orders/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "orders", "1"]
+						},
+						"description": "Xóa đơn hàng (Admin)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Orders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/shop/orders",
+							"host": ["{{base_url}}"],
+							"path": ["shop", "orders"]
+						},
+						"description": "Lấy danh sách đơn hàng của user đang đăng nhập"
+					},
+					"response": []
+				}
+			],
+			"description": "Các API quản lý đơn hàng"
+		},
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/users",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users"]
+						},
+						"description": "Lấy danh sách tất cả người dùng (Admin)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/users/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "1"]
+						},
+						"description": "Lấy thông tin người dùng theo ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"123456\",\n  \"fullName\": \"Trần Thị B\",\n  \"phone\": \"0987654321\",\n  \"address\": \"456 Đường XYZ, Quận 2, TP.HCM\",\n  \"role\": \"ROLE_USER\",\n  \"enabled\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users"]
+						},
+						"description": "Tạo người dùng mới (Admin)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"user@example.com\",\n  \"fullName\": \"Trần Thị B - Updated\",\n  \"phone\": \"0987654321\",\n  \"address\": \"789 Đường DEF, Quận 3, TP.HCM\",\n  \"role\": \"ROLE_USER\",\n  \"enabled\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "1"]
+						},
+						"description": "Cập nhật thông tin người dùng"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/users/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "1"]
+						},
+						"description": "Xóa người dùng (Admin)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Profile",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/shop/profile",
+							"host": ["{{base_url}}"],
+							"path": ["shop", "profile"]
+						},
+						"description": "Lấy thông tin profile của user đang đăng nhập"
+					},
+					"response": []
+				}
+			],
+			"description": "Các API quản lý người dùng"
+		},
+		{
+			"name": "Cart",
+			"item": [
+				{
+					"name": "Get Cart",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/cart",
+							"host": ["{{base_url}}"],
+							"path": ["api", "cart"]
+						},
+						"description": "Lấy giỏ hàng của user hiện tại"
+					},
+					"response": []
+				},
+				{
+					"name": "Add to Cart",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productId\": 1,\n  \"quantity\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/cart/add",
+							"host": ["{{base_url}}"],
+							"path": ["api", "cart", "add"]
+						},
+						"description": "Thêm sản phẩm vào giỏ hàng"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Cart Item",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"quantity\": 3\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/cart/update/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "cart", "update", "1"]
+						},
+						"description": "Cập nhật số lượng sản phẩm trong giỏ hàng"
+					},
+					"response": []
+				},
+				{
+					"name": "Remove from Cart",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/cart/remove/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "cart", "remove", "1"]
+						},
+						"description": "Xóa sản phẩm khỏi giỏ hàng"
+					},
+					"response": []
+				},
+				{
+					"name": "Clear Cart",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/cart/clear",
+							"host": ["{{base_url}}"],
+							"path": ["api", "cart", "clear"]
+						},
+						"description": "Xóa toàn bộ giỏ hàng"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Cart Count",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/cart/count",
+							"host": ["{{base_url}}"],
+							"path": ["api", "cart", "count"]
+						},
+						"description": "Lấy số lượng items trong giỏ hàng"
+					},
+					"response": []
+				}
+			],
+			"description": "Các API quản lý giỏ hàng"
+		},
+		{
+			"name": "Checkout",
+			"item": [
+				{
+					"name": "Get Checkout Info",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/checkout",
+							"host": ["{{base_url}}"],
+							"path": ["api", "checkout"]
+						},
+						"description": "Lấy thông tin checkout (user info + cart items)"
+					},
+					"response": []
+				},
+				{
+					"name": "Process Checkout (Create Order)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"customerName\": \"Nguyễn Văn A\",\n  \"customerPhone\": \"0123456789\",\n  \"customerAddress\": \"123 Đường ABC, Quận 1, TP.HCM\",\n  \"note\": \"Giao hàng giờ hành chính\",\n  \"paymentMethod\": \"COD\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/checkout",
+							"host": ["{{base_url}}"],
+							"path": ["api", "checkout"]
+						},
+						"description": "Xử lý thanh toán và tạo đơn hàng"
+					},
+					"response": []
+				}
+			],
+			"description": "Các API thanh toán"
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Admin Dashboard",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/admin/dashboard",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "dashboard"]
+						},
+						"description": "Xem trang dashboard admin (cần quyền Admin)"
+					},
+					"response": []
+				},
+				{
+					"name": "Admin Products List",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/admin/products",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "products"]
+						},
+						"description": "Xem danh sách sản phẩm trong admin"
+					},
+					"response": []
+				},
+				{
+					"name": "Admin Categories List",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/admin/categories",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "categories"]
+						},
+						"description": "Xem danh sách danh mục trong admin"
+					},
+					"response": []
+				},
+				{
+					"name": "Admin Orders List",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/admin/orders",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "orders"]
+						},
+						"description": "Xem danh sách đơn hàng trong admin"
+					},
+					"response": []
+				},
+				{
+					"name": "Admin Users List",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/admin/users",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "users"]
+						},
+						"description": "Xem danh sách người dùng trong admin"
+					},
+					"response": []
+				}
+			],
+			"description": "Các trang quản trị (chỉ dành cho Admin)"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="tam.dev.appshopdientu.view.fragments.HomeFragment"
+        android:label="Trang chủ"
+        tools:layout="@layout/fragment_home">
+        
+        <action
+            android:id="@+id/action_home_to_product_detail"
+            app:destination="@id/productDetailFragment" />
+            
+        <action
+            android:id="@+id/action_home_to_category"
+            app:destination="@id/categoryFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/categoryFragment"
+        android:name="tam.dev.appshopdientu.view.fragments.CategoryFragment"
+        android:label="Danh mục"
+        tools:layout="@layout/fragment_category">
+        
+        <action
+            android:id="@+id/action_category_to_products_by_category"
+            app:destination="@id/productsByCategoryFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cartFragment"
+        android:name="tam.dev.appshopdientu.view.fragments.CartFragment"
+        android:label="Giỏ hàng"
+        tools:layout="@layout/fragment_cart">
+        
+        <action
+            android:id="@+id/action_cart_to_checkout"
+            app:destination="@id/checkoutFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="tam.dev.appshopdientu.view.fragments.ProfileFragment"
+        android:label="Tài khoản"
+        tools:layout="@layout/fragment_profile">
+        
+        <action
+            android:id="@+id/action_profile_to_order_history"
+            app:destination="@id/orderHistoryFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/productDetailFragment"
+        android:name="tam.dev.appshopdientu.view.fragments.ProductDetailFragment"
+        android:label="Chi tiết sản phẩm"
+        tools:layout="@layout/fragment_product_detail">
+        
+        <argument
+            android:name="productId"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/productsByCategoryFragment"
+        android:name="tam.dev.appshopdientu.view.fragments.ProductsByCategoryFragment"
+        android:label="Sản phẩm theo danh mục"
+        tools:layout="@layout/fragment_products_by_category">
+        
+        <argument
+            android:name="categoryId"
+            app:argType="integer" />
+            
+        <argument
+            android:name="categoryName"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/checkoutFragment"
+        android:name="tam.dev.appshopdientu.view.fragments.CheckoutFragment"
+        android:label="Thanh toán"
+        tools:layout="@layout/fragment_checkout" />
+
+    <fragment
+        android:id="@+id/orderHistoryFragment"
+        android:name="tam.dev.appshopdientu.view.fragments.OrderHistoryFragment"
+        android:label="Lịch sử đơn hàng"
+        tools:layout="@layout/fragment_order_history" />
+
+</navigation>

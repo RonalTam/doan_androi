@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="400dp"
+    android:viewportWidth="400"
+    android:viewportHeight="400">
+
+    <!-- Background -->
+    <path
+        android:fillColor="#4ECDC4"
+        android:pathData="M0,0 L400,0 L400,400 L0,400 Z"/>
+
+    <!-- Shoe icon -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M100,200 L150,150 L250,150 L280,180 L300,180 L300,220 L100,250 Z"/>
+
+    <path
+        android:fillColor="#333333"
+        android:pathData="M150,160 L240,160 L240,170 L150,170 Z"/>
+</vector>
+
